@@ -1,0 +1,20 @@
+[tool.pylint]
+
+# --- 1. Load the Plugin ---
+[tool.pylint.master]
+load-plugins = "pylint_django"
+
+# --- 2. Specify Django Settings Module ---
+# This is crucial for accurate linting
+[tool.pylint.main]
+# Change 'myproject' to your actual project name
+django-settings-module = "e_commerce.settings"
+
+# --- Optional: Suppress the initial "no-member" error for the Model.objects manager ---
+# The plugin is *supposed* to fix this, but sometimes you need to explicitly disable a few messages.
+[tool.pylint.'messages control']
+# Disables the E1101 (no-member) error globally or for a list of problematic members.
+# Be judicious with this, as it can hide real bugs.
+disable = "no-member"
+# Alternatively, you can target specific members, which is safer:
+# generated-members = "objects"
